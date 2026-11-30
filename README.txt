@@ -1,33 +1,35 @@
 # ✿ Gabi Scrapbook
 
-Um moodboard digital que transforma referências
-visuais, interesses e inspirações pessoais em
-uma experiência interativa.
+Um cantinho digital para guardar inspirações,
+memórias e pequenas coisas que tornam a vida especial.
 
-Inspirado no Pinterest e na estética scrapbook,
-o projeto combina nostalgia, fotografias,
-colagens e elementos de papelaria vintage.
+## Sobre o projeto
 
-## Conceito visual
+Moodboard interativo inspirado no Pinterest e na
+estética scrapbook, combinando fotografias, colagens,
+texturas vintage e elementos de papelaria.
 
-- Estética scrapbook
+## Identidade visual
+
+- Estética cozy e nostálgica
 - Fotografias estilo Polaroid
-- Texturas de papel
 - Tipografia personalizada
-- Paleta de cores afetiva e nostálgica
+- Colagens e texturas de papel
+- Paleta de cores terrosas
 
-## Tecnologias
+## Tecnologias utilizadas
 
 - HTML5
 - CSS3
 - JavaScript
-- UI/UX Design
 
 ## Como executar
 
-Clone o repositório e abra o arquivo `index.html`
-no navegador ou utilizando o Live Server.
+Abra o arquivo `index.html` no navegador
+ou utilize a extensão Live Server do VS Code.
 
 ## Autoria
 
-Desenvolvido por Gabrielle Mendes.
+Desenvolvido por [Gabrielle Mendes](https://github.com/gabriellemnunes).
+
+Projeto autoral de Front-end e UI/UX Design.
