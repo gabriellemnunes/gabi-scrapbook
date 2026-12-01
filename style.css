@@ -479,3 +479,5 @@ body {
 .agent-strip figcaption { font-size: 17px; }
 .hero .ocean img { aspect-ratio: 4 / 3; object-position: center; }
 .hobby-photo img[src*=valorant] { object-fit: cover !important; width: 100%; height: 100%; }
+
+.delete-recorte{display:block;margin:4px auto 8px;background:transparent;border:0;color:#985c58;font:inherit;font-size:12px;cursor:pointer;opacity:.75}.delete-recorte:hover{opacity:1;text-decoration:underline}

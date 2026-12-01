@@ -149,7 +149,7 @@ function renderGallery() {
       span.textContent = label;
       meta.append(span);
     }
-    card.append(photo, favoriteButton(item), meta);
+    card.append(photo, favoriteButton(item), meta); if(custom.includes(item)){const b=document.createElement('button');b.textContent='apagar recorte';b.className='delete-recorte';b.onclick=()=>{if(confirm('Apagar este recorte?')){const next=custom.filter(x=>x.id!==item.id);if(saveList(keys.images,next)){custom=next;favorites.delete(item.id);saveList(keys.favorites,[...favorites]);category=null;refreshBoard();}}};card.append(b);}
     $('grid').append(card);
   }
 }
