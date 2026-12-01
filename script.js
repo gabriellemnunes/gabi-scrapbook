@@ -1,4 +1,12 @@
 const base = [
+  { id: 'recorte-barcos', title: 'barcos ao sol', cat: 'momentos', src: 'assets/recortes-novos/barcos.webp' },
+  { id: 'recorte-camera-flores', title: 'câmera e flores', cat: 'ideias fotos eu', src: 'assets/recortes-novos/camera-flores.webp' },
+  { id: 'recorte-redes', title: 'fim de tarde na rede', cat: 'momentos', src: 'assets/recortes-novos/redes.webp' },
+  { id: 'recorte-lilios', title: 'lírios e livros', cat: 'eu demais', src: 'assets/recortes-novos/lilios.webp' },
+  { id: 'recorte-valorant-setup', title: 'setup de Valorant', cat: 'jogos', src: 'assets/recortes-novos/valorant-setup.webp' },
+  { id: 'recorte-setup-colorido', title: 'setup colorido', cat: 'jogos', src: 'assets/recortes-novos/setup-colorido.webp' },
+  { id: 'recorte-gatinho', title: 'gatinho no aquário', cat: 'eu demais', src: 'assets/recortes-novos/gatinho.webp' },
+
   { id: 'pin-home', title: 'cantinhos de casa', cat: 'home', src: 'assets/pinterest/home.jpg' },
   { id: 'pin-eu-demais', title: 'eu demais', cat: 'eu demais', src: 'assets/pinterest/eu-demais.jpg' },
   { id: 'pin-ideias-fotos', title: 'ideias de fotos', cat: 'ideias fotos eu', src: 'assets/pinterest/ideias-fotos.jpg' },
