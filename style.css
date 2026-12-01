@@ -478,3 +478,4 @@ body {
 .agent-strip .photo img { aspect-ratio: 1; object-fit: cover; object-position: center; }
 .agent-strip figcaption { font-size: 17px; }
 .hero .ocean img { aspect-ratio: 4 / 3; object-position: center; }
+.hobby-photo img[src*=valorant] { object-fit: cover !important; width: 100%; height: 100%; }
