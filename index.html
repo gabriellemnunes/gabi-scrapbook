@@ -1,1 +1,253 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>gabi. moodboard</title><link rel="stylesheet" href="style.css"></head><body><header><a class="logo" href="#inicio">gabi. <small>✳</small></a><label class="search">⌕ <input id="search" placeholder="encontre um recorte..." aria-label="Pesquisar"></label><nav><a href="#inicio">início</a><a href="#board">coleções</a><a href="#diario">diário</a><button id="saved">♡ <span id="count">0</span></button></nav></header><main id="inicio"><section class="hero"><div class="profile paper"><img class="avatar" src="assets/avatar.jpg" alt="Foto de perfil"><h1>gabi.</h1><p>moodboard</p><small>meu pequeno universo</small><a href="https://br.pinterest.com/gabitonnk/" target="_blank" rel="noopener">meu pinterest ↗</a><span class="bow">୨୧</span></div><figure class="polaroid ocean"><img src="assets/sunset.jpg" alt="Pôr do sol no mar"><figcaption>good vibes ♡</figcaption></figure><div class="note paper">little<br>things<br>i love. ♡<span>✿</span></div><figure class="polaroid kitchen"><img src="assets/kitchen.jpg" alt="Cozinha com azulejos"><figcaption>home, someday.</figcaption></figure></section><section id="board"><div class="sectionhead"><h2>meus recortes <span>✧</span></h2><button id="add">+ criar recorte</button><input id="upload" type="file" accept="image/*" hidden></div><div id="filters"></div><div id="grid"></div><p id="empty" hidden>Nenhum recorte encontrado.</p></section><section id="diario" class="paper diary"><h2>dear diary... ♡</h2><p>um cantinho para guardar pensamentos.</p><textarea id="entry" placeholder="hoje eu quero lembrar de..." aria-label="Anotação"></textarea><button id="write">guardar anotação</button><div id="entries"></div></section></main><footer>gabi. moodboard · little things i love.</footer><dialog id="detail"><button id="close" aria-label="Fechar">×</button><img id="large" alt=""><h2 id="title"></h2></dialog><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ecd6b9">
+<meta name="description" content="O scrapbook da Gabi: recortes, coleções e pequenas coisas que eu amo.">
+<title>gabi. moodboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="logo" href="#inicio">gabi. <small>✳</small>
+</a>
+<label class="search">⌕ <input id="search" type="search" placeholder="encontre um recorte..." aria-label="Pesquisar">
+</label>
+<nav>
+<a href="#inicio">início</a>
+<a href="#board">coleções</a>
+<a href="#carreira">carreira</a>
+<a href="#hobbies">hobbies</a>
+<a href="#diario">diário</a>
+<button id="saved" aria-label="Mostrar favoritos" aria-pressed="false">♡ <span id="count">0</span>
+</button>
+</nav>
+</header>
+<main id="inicio">
+<section class="hero">
+<svg class="scrap-sticker sticker-heart" aria-hidden="true" viewBox="0 0 11 9" shape-rendering="crispEdges"><path fill="#a54a5f" d="M2 1h1v1h-1zM3 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM5 8h1v1h-1z"/><path fill="#e4a6ae" d="M2 3h1v1h-1z"/></svg><svg class="scrap-sticker sticker-star" aria-hidden="true" viewBox="0 0 11 9" shape-rendering="crispEdges"><path fill="#e7b766" d="M5 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z"/></svg>
+<svg class="pixel-sticker snoopy-sticker" viewBox="0 0 16 16" role="img" aria-label="Snoopy em pixel art" shape-rendering="crispEdges"><path fill="#392929" d="M6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM2 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM3 12h1v1h-1zM11 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1z"/><path fill="#fff4df" d="M6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1z"/><path fill="#a94054" d="M7 9h1v1h-1zM8 9h1v1h-1z"/><path fill="#938984" d=""/></svg>
+<div class="profile paper">
+<img class="avatar" src="assets/avatar.jpg" alt="Foto de perfil">
+<h1>gabi.</h1>
+<p>moodboard</p>
+<small>meu pequeno universo</small>
+<a href="https://br.pinterest.com/gabitonnk/" target="_blank" rel="noopener">meu pinterest ↗</a>
+<span class="bow">୨୧</span>
+</div>
+<figure class="polaroid ocean">
+<img data-scrap-image="assets/pinterest/eu-demais.jpg" alt="Livro Flor de poemas, de Cecília Meireles, no painel Eu demais">
+<figcaption>flor de poemas ♡</figcaption>
+</figure>
+<div class="note paper">little things i love. ♡<span>✿</span>
+</div>
+<div class="memory-strip" aria-hidden="true">
+  <img data-scrap-image="assets/pinterest/wishlist-2.jpg" alt="">
+  <img data-scrap-image="assets/pinterest/cabelo-2.jpg" alt="">
+  <img data-scrap-image="assets/pinterest/home-3.jpg" alt="">
+</div>
+<figure class="polaroid kitchen">
+<img data-scrap-image="assets/pinterest/home.jpg" alt="Inspiração do painel Home">
+<figcaption>home, someday.</figcaption>
+</figure>
+</section>
+<details class="music-player">
+  <summary>♫ músicas do scrapbook</summary>
+  <div class="music-controls">
+    <label for="music-files">Escolher músicas do computador</label>
+    <input id="music-files" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav" multiple>
+    <label for="music-track">Faixa</label>
+    <select id="music-track" disabled></select>
+    <audio id="music-audio" controls preload="none" aria-label="Player de músicas do scrapbook"></audio>
+    <p id="music-status" role="status">Escolha um ou mais arquivos de áudio para ouvir.</p>
+  </div>
+</details>
+<section id="colagem" class="scrap-page" aria-labelledby="collage-title">
+  <h2 id="collage-title">pequenas coisas que eu amo</h2>
+  <div class="collage-spread">
+    <figure class="collage-photo photo-tear">
+      <button type="button" class="photo hobby-photo" data-title="paredes cheias de memórias" aria-label="Ampliar: paredes cheias de memórias">
+        <img loading="lazy" data-scrap-image="assets/collage/quarto.jpg" alt="Mural de fotos e pelúcias num quarto">
+      </button>
+      <svg class="collage-sticker collage-heart" aria-hidden="true" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#b64965" d="M1 1h2v1h1v1h1V2h1V1h2v1h1v3H8v1H7v1H6v1H5v1H4V8H3V7H2V6H1V5H0V2h1z"/><path fill="#ffe5d9" d="M1 2h2v1H2v1H1z"/></svg>
+      <figcaption><a href="https://br.pinterest.com/gabitonnk/eu-demais/" target="_blank" rel="noopener">paredes cheias de memórias</a></figcaption>
+    </figure>
+    <figure class="collage-photo photo-arch">
+      <button type="button" class="photo hobby-photo" data-title="um dia no aquário" aria-label="Ampliar: um dia no aquário">
+        <img loading="lazy" data-scrap-image="assets/collage/aquario.jpg" alt="Pessoa fotografando águas-vivas em um aquário iluminado de azul">
+      </button>
+      <svg class="collage-sticker collage-stars" aria-hidden="true" viewBox="0 0 16 12" shape-rendering="crispEdges"><path fill="#eab45c" d="M5 0h1v3h1v1h3v1H7v1H6v3H5V6H4V5H1V4h3V3h1z"/><path fill="#b86079" d="M13 6h1v2h2v1h-2v2h-1V9h-2V8h2z"/></svg>
+      <figcaption><a href="https://br.pinterest.com/gabitonnk/ideias-fotos-eu/" target="_blank" rel="noopener">um dia no aquário</a></figcaption>
+    </figure>
+    <figure class="collage-photo photo-round">
+      <button type="button" class="photo hobby-photo" data-title="bolo de gatinho" aria-label="Ampliar: bolo de gatinho">
+        <img loading="lazy" data-scrap-image="assets/collage/bolo.jpg" alt="Bolo decorado com o gatinho Jiji e um laço vermelho">
+      </button>
+      <svg class="collage-sticker collage-heart" aria-hidden="true" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#b64965" d="M1 1h2v1h1v1h1V2h1V1h2v1h1v3H8v1H7v1H6v1H5v1H4V8H3V7H2V6H1V5H0V2h1z"/><path fill="#ffe5d9" d="M1 2h2v1H2v1H1z"/></svg>
+      <figcaption><a href="https://br.pinterest.com/gabitonnk/comidas/" target="_blank" rel="noopener">bolo de gatinho</a></figcaption>
+    </figure>
+    <figure class="collage-photo photo-stamp">
+      <button type="button" class="photo hobby-photo" data-title="look do dia" aria-label="Ampliar: look do dia">
+        <img loading="lazy" data-scrap-image="assets/collage/look.jpg" alt="Blusa branca e saia jeans em um recorte de moda">
+      </button>
+      <svg class="collage-sticker collage-stars" aria-hidden="true" viewBox="0 0 16 12" shape-rendering="crispEdges"><path fill="#eab45c" d="M5 0h1v3h1v1h3v1H7v1H6v3H5V6H4V5H1V4h3V3h1z"/><path fill="#b86079" d="M13 6h1v2h2v1h-2v2h-1V9h-2V8h2z"/></svg>
+      <figcaption><a href="https://br.pinterest.com/gabitonnk/looks/" target="_blank" rel="noopener">look do dia</a></figcaption>
+    </figure>
+  </div>
+</section>
+<section id="board" class="scrap-page">
+<svg class="scrap-sticker sticker-flower" aria-hidden="true" viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="#e4a6ae" d="M4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1z"/><path fill="#858b61" d="M5 7h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM5 10h1v1h-1z"/><path fill="#e7b766" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z"/></svg>
+<div class="sectionhead">
+<h2>meus recortes <span>✧</span>
+</h2>
+<button id="add">+ criar recorte</button>
+
+</div>
+<div id="filters">
+</div>
+<p id="results" role="status"></p>
+<p id="board-status" role="status"></p>
+<div id="grid">
+</div>
+<p id="empty" hidden>Nenhum recorte encontrado.</p>
+</section>
+<section id="carreira" class="scrap-page" aria-labelledby="career-title">
+<svg class="scrap-sticker sticker-sparkle" aria-hidden="true" viewBox="0 0 9 8" shape-rendering="crispEdges"><path fill="#e7b766" d="M4 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1z"/></svg>
+  <h2 id="career-title">carreira <span aria-hidden="true">✧</span></h2>
+  <div class="career-notes">
+    <article class="career-note">
+      <h3>estudos</h3>
+      <figure class="career-photo">
+        <button type="button" class="photo hobby-photo" data-title="Estudos" aria-label="Ampliar foto de estudos">
+          <img loading="lazy" data-scrap-image="assets/carreira/estudos.jpg" alt="Mesa de estudos com livros abertos e luz de luminária">
+        </button>
+        <figcaption><a href="https://i.pinimg.com/originals/76/a6/df/76a6dfc638781af405e829ee5cdaa89f.jpg" target="_blank" rel="noopener" aria-label="Fonte da foto de estudos no Pinterest">Pinterest ↗</a></figcaption>
+      </figure>
+      <p>Análise e Desenvolvimento de Sistemas na Faculdade Senac Pernambuco.</p>
+    </article>
+    <article class="career-note">
+      <h3>desenvolvimento</h3>
+      <figure class="career-photo">
+        <button type="button" class="photo hobby-photo" data-title="Desenvolvimento" aria-label="Ampliar foto de desenvolvimento">
+          <img loading="lazy" data-scrap-image="assets/carreira/desenvolvimento.jpg" alt="Notebook com editor de código perto de uma janela">
+        </button>
+        <figcaption><a href="https://i.pinimg.com/originals/bc/cb/7f/bccb7f0c8accb9ec54177da54d0fbbc3.jpg" target="_blank" rel="noopener" aria-label="Fonte da foto de desenvolvimento no Pinterest">Pinterest ↗</a></figcaption>
+      </figure>
+      <p>Projetos web e mobile, com interesse em front-end e UI/UX.</p>
+    </article>
+    <article class="career-note">
+      <h3>projetos</h3>
+      <figure class="career-photo">
+        <button type="button" class="photo hobby-photo" data-title="Projetos" aria-label="Ampliar foto de projetos">
+          <img loading="lazy" data-scrap-image="assets/carreira/projetos.jpg" alt="Esboços de interfaces em um caderno">
+        </button>
+        <figcaption><a href="https://i.pinimg.com/originals/77/75/57/777557092826f8efd950f6484e1f6a61.jpg" target="_blank" rel="noopener" aria-label="Fonte da foto de projetos no Pinterest">Pinterest ↗</a></figcaption>
+      </figure>
+      <p><a href="https://github.com/gabriellemnunes/frontend-recordar-mobile" target="_blank" rel="noopener">Recordar Mobile</a></p>
+      <p><a href="https://github.com/gabriellemnunes/projeto-spotify-youtube" target="_blank" rel="noopener">Spotify &amp; YouTube</a></p>
+      <p><a href="https://github.com/gabriellemnunes" target="_blank" rel="noopener">Ver GitHub</a></p>
+    </article>
+  </div>
+</section>
+<section id="hobbies" class="scrap-page" aria-labelledby="hobbies-title">
+<svg class="scrap-sticker sticker-controller" aria-hidden="true" viewBox="0 0 13 8" shape-rendering="crispEdges"><path fill="#683743" d="M3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1z"/><path fill="#e4a6ae" d="M7 4h1v1h-1z"/><path fill="#e7b766" d="M8 4h1v1h-1z"/><path fill="#61493d" d="M3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM2 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM11 3h1v1h-1zM1 4h1v1h-1zM11 4h1v1h-1zM1 5h1v1h-1zM11 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1z"/><path fill="#fae8cb" d="M3 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/></svg><svg class="scrap-sticker sticker-paw" aria-hidden="true" viewBox="0 0 11 9" shape-rendering="crispEdges"><path fill="#e4a6ae" d="M3 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/></svg>
+  <h2 id="hobbies-title">meus hobbies <span aria-hidden="true">✧</span></h2>
+  <div class="hobby-spread">
+    <div class="hobby-games">
+      <h3>jogos</h3>
+      <div class="game-photos">
+        <figure class="polaroid">
+          <button type="button" class="photo hobby-photo" data-title="Valorant" aria-label="Ampliar imagem de Valorant">
+            <img loading="lazy" data-scrap-image="assets/hobbies/cozy-valorant.jpg" alt="Gekko e Reyna desenhados em estilo chibi">
+          </button>
+          <figcaption><span>Valorant</span><a href="https://i.pinimg.com/originals/52/0b/d4/520bd41e89147b05426423ec4829b00e.jpg" target="_blank" rel="noopener" aria-label="Fonte da imagem de Valorant">↗</a></figcaption>
+        </figure>
+        <figure class="polaroid">
+          <button type="button" class="photo hobby-photo" data-title="Stray" aria-label="Ampliar imagem de Stray">
+            <img loading="lazy" data-scrap-image="assets/hobbies/cozy-stray.jpg" alt="Gatinho de Stray dormindo ao lado de B-12">
+          </button>
+          <figcaption><span>Stray</span><a href="https://i.pinimg.com/originals/62/b2/c8/62b2c8f8c2a93ac7c445c649bdc0c92b.jpg" target="_blank" rel="noopener" aria-label="Fonte da imagem de Stray">↗</a></figcaption>
+        </figure>
+        <figure class="polaroid">
+          <button type="button" class="photo hobby-photo" data-title="The Last of Us" aria-label="Ampliar imagem de The Last of Us">
+            <img loading="lazy" data-scrap-image="assets/hobbies/cozy-tlou.jpg" alt="Joel e Ellie encontram uma girafa em The Last of Us">
+          </button>
+          <figcaption><span>The Last of Us</span><a href="https://i.pinimg.com/originals/23/8e/99/238e99b6263c447dc9aefa2b3531a5a7.jpg" target="_blank" rel="noopener" aria-label="Fonte da imagem de The Last of Us">↗</a></figcaption>
+        </figure>
+      </div>
+    <div class="agent-strip" aria-label="Agentes de Valorant">
+  <figure>
+    <button type="button" class="photo hobby-photo" data-title="Reyna · Valorant" aria-label="Ampliar retrato de Reyna">
+      <img loading="lazy" data-scrap-image="assets/hobbies/pin-reyna.jpg" alt="Reyna">
+    </button>
+    <figcaption><a href="https://i.pinimg.com/originals/7a/6b/7a/7a6b7a8cb55872f0a577c9bbcc2ae717.jpg" rel="noopener" target="_blank">Reyna</a></figcaption>
+  </figure>
+  <figure>
+    <button type="button" class="photo hobby-photo" data-title="Skye · Valorant" aria-label="Ampliar retrato de Skye">
+      <img loading="lazy" data-scrap-image="assets/hobbies/pin-skye.jpg" alt="Skye">
+    </button>
+    <figcaption><a href="https://i.pinimg.com/originals/34/0c/ff/340cfffd310b106bea69eb5f76021763.jpg" rel="noopener" target="_blank">Skye</a></figcaption>
+  </figure>
+  <figure>
+    <button type="button" class="photo hobby-photo" data-title="Wingman · Valorant" aria-label="Ampliar imagem de Wingman, companheiro de Gekko">
+      <img loading="lazy" data-scrap-image="assets/hobbies/pin-gekko.jpg" alt="Wingman, companheiro de Gekko">
+    </button>
+    <figcaption><a href="https://i.pinimg.com/originals/8c/90/0c/8c900c5b004e6f1332c4085da594786d.jpg" rel="noopener" target="_blank">Wingman</a></figcaption>
+  </figure>
+</div>
+</div>
+    <div class="hobby-mementos">
+      <a class="hobby-ticket" href="https://br.pinterest.com/gabitonnk/ideias-fotos-eu/" target="_blank" rel="noopener">
+        <img loading="lazy" data-scrap-image="assets/hobbies/cozy-fotografia.jpg" alt="Câmera analógica ao lado de flores claras">
+        <span>fotografia ↗</span>
+      </a>
+      <a class="hobby-ticket" href="https://br.pinterest.com/gabitonnk/comidas/" target="_blank" rel="noopener">
+        <img loading="lazy" data-scrap-image="assets/hobbies/cozy-receitas.jpg" alt="Biscoitos decorados em formato de bichinhos">
+        <span>testar receitas ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+<section id="diario" class="paper diary scrap-page">
+<svg class="pixel-sticker totoro-sticker" viewBox="0 0 16 16" role="img" aria-label="Totoro em pixel art" shape-rendering="crispEdges"><path fill="#392929" d="M4 1h1v1h-1zM11 1h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM7 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1z"/><path fill="#fff4df" d="M4 6h1v1h-1zM10 6h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1z"/><path fill="#a94054" d=""/><path fill="#938984" d="M4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1z"/></svg>
+<svg class="scrap-sticker sticker-diary" aria-hidden="true" viewBox="0 0 11 9" shape-rendering="crispEdges"><path fill="#a54a5f" d="M2 1h1v1h-1zM3 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM5 8h1v1h-1z"/><path fill="#e4a6ae" d="M2 3h1v1h-1z"/></svg>
+<h2>dear diary... ♡</h2>
+<p>um cantinho para guardar pensamentos.</p>
+<textarea id="entry" placeholder="hoje eu quero lembrar de..." aria-label="Anotação">
+</textarea>
+<button id="write">guardar anotação</button>
+<p id="diary-status" role="status"></p>
+<div id="entries">
+</div>
+</section>
+</main>
+<div class="scrap-divider" aria-hidden="true"><span>✿</span><span>୨୧</span><span>✿</span></div>
+<footer>gabi. moodboard · little things i love.</footer>
+<dialog id="detail" aria-labelledby="title">
+<button id="close" aria-label="Fechar">×</button>
+<img id="large" alt="">
+<h2 id="title"></h2>
+<button id="edit" type="button" hidden>editar recorte</button>
+</dialog>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="recorte-form">
+    <h2 id="editor-title">novo recorte</h2>
+    <label id="upload-field">Imagem (até 2 MB)
+      <input id="upload" type="file" accept="image/*">
+    </label>
+    <label>Título <input id="recorte-title" required maxlength="80"></label>
+    <label>Coleção <input id="recorte-category" required maxlength="40" list="categories"></label>
+    <datalist id="categories"></datalist>
+    <p id="editor-status" role="status"></p>
+    <div class="dialog-actions">
+      <button id="cancel-edit" type="button">cancelar</button>
+      <button type="submit">guardar recorte</button>
+    </div>
+  </form>
+</dialog>
+<script src="scrapbook-images.js"></script>
+<script src="script.js">
+</script>
+</body>
+</html>
